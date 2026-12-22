@@ -1,10 +1,8 @@
 <?php
 
+use App\Http\Controllers\ProductConroller;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\ProductConroller;
+Route::get('/', [ProductConroller::class, 'index']);
 
-Route::get('/',function(){return view('products');}) ;
-
-
-Route::resource('products',ProductConroller::class) ;
+Route::resource('products', ProductConroller::class);

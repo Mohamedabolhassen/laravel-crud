@@ -55,7 +55,7 @@
                             <textarea
                                 class="form-control"
                                 id="description"
-                                name="descripiton"
+                                name="description"
                                 rows="4"
                                 placeholder="Enter product description"
                                 required

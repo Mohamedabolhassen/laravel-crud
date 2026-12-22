@@ -32,19 +32,25 @@
                     </thead>
 
                     <tbody>
-                        @foreach ($product as  $p)
+                        @foreach ($products as  $product)
                        
 
                         <tr>
-                            <td>{{$p->id}}</td>
-                            <td>{{$p->name}}</td>
-                            <td>{{$p->price}}</td>
-                            <td><span class="badge bg-success">{{$p->descripiton}}</span></td>
+                            <td>{{$product->id}}</td>
+                            <td>{{$product->name}}</td>
+                            <td>{{$product->price}}</td>
+                            <td><span class="badge bg-success">{{$product->description}}</span></td>
                             <td class="text-end">
-                                <a href="#" class="btn btn-sm btn-outline-secondary">View</a>
-                                <a href="#" class="btn btn-sm btn-outline-primary">Edit</a>
-                                <button class="btn btn-sm btn-outline-danger">Delete</button>
-                            </td>
+                                <a href="{{route('products.show',$product->id)}}" class="btn btn-sm btn-outline-secondary">View</a>
+                                <a href="{{route('products.edit',$product->id)}}" class="btn btn-sm btn-outline-primary">Edit</a>
+<form action="{{ route('products.destroy', $product->id) }}" method="POST">
+    @csrf
+    @method('DELETE')
+
+    <button class="btn btn-sm btn-outline-danger">
+        Delete
+    </button>
+</form>                            </td>
                         </tr>
 
                     </tbody>

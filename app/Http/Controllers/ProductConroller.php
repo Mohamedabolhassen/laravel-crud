@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -13,8 +12,9 @@ class ProductConroller extends Controller
      */
     public function index()
     {
-         $product =  Product::all();
-        return view('Products',compact('product')) ;
+        $products = Product::all();
+
+        return view('products', compact('products'));
     }
 
     /**
@@ -30,14 +30,15 @@ class ProductConroller extends Controller
      */
     public function store(Request $request)
     {
-        Product::create([
-            'name'=>$request->name,
-            'price'=>$request->price,
-            'descripiton'=>$request->descripiton
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'description' => ['required', 'string'],
+        ]);
 
-        ]) ;
+        Product::create($validated);
 
-       return redirect(route('products.index')) ;
+        return redirect(route('products.index'));
     }
 
     /**
@@ -45,7 +46,8 @@ class ProductConroller extends Controller
      */
     public function show(Product $product)
     {
-     
+        return view('singal', compact('product'));
+
     }
 
     /**
@@ -53,7 +55,8 @@ class ProductConroller extends Controller
      */
     public function edit(Product $product)
     {
-        //
+
+        return view('edit', compact('product'));
     }
 
     /**
@@ -61,7 +64,16 @@ class ProductConroller extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'description' => ['required', 'string'],
+        ]);
+
+        $product->update($validated);
+
+        return redirect(route('products.index'));
+
     }
 
     /**
@@ -69,6 +81,9 @@ class ProductConroller extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
+
+        return redirect(route('products.index'));
+
     }
 }
